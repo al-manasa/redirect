@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Redirecting...</title>
+
+  <script>
+    const ua = navigator.userAgent.toLowerCase();
+
+    const isIOS =
+      /iphone|ipod/.test(ua) ||
+      /ipad/.test(ua) ||
+      (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+
+    const isAndroid = /android/.test(ua);
+
+    const androidLink = "https://play.google.com/store/apps/details?id=iq.almanasa.android";
+    const iosLink = "https://apps.apple.com/us/app/almanasa/id1640678347";
+    const webLink = "https://almanasa.tv/";
+
+    if (isAndroid) {
+      window.location.replace(androidLink);
+    } else if (isIOS) {
+      window.location.replace(iosLink);
+    } else {
+      window.location.replace(webLink);
+    }
+  </script>
+
+  <noscript>
+    <meta http-equiv="refresh" content="0;url=https://almanasa.tv/" />
+  </noscript>
+</head>
+
+<body></body>
+</html>
